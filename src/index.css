@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 38 33% 96%;
+    --foreground: 30 12% 17%;
+    --card: 36 30% 92%;
+    --primary: 145 20% 33%;
+    --primary-foreground: 40 30% 97%;
+    --muted-foreground: 30 8% 36%;
+    --border: 33 20% 84%;
+    --danger: 4 60% 42%;
+  }
+
+  * { @apply border-border; }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+  body { @apply bg-background font-body text-foreground antialiased; }
+
+  h1, h2, h3 { @apply font-display; text-wrap: balance; }
+
+  p, dd { text-wrap: pretty; }
+
+  ::selection { background: hsl(var(--primary) / 0.2); }
+
+  :focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 3px; border-radius: 6px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .section { @apply py-24 md:py-32; }
+  .section-title { @apply font-display text-4xl font-normal leading-[1.1] md:text-5xl lg:text-6xl; }
+  .lead { @apply text-lg leading-relaxed text-muted-foreground; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-8 font-semibold transition-colors duration-300; }
+  .btn-primary { @apply btn bg-primary text-primary-foreground hover:bg-[hsl(145_20%_26%)]; }
+  .btn-outline { @apply btn border border-foreground/30 hover:border-foreground/60 hover:bg-foreground/5; }
+  .field-label { @apply mb-2 block text-sm font-semibold; }
+  .field { @apply w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground caret-primary placeholder:text-muted-foreground transition-colors hover:border-foreground/30 focus:border-primary focus:outline-none; }
+  .field[aria-invalid="true"] { @apply border-danger; }
+  .field-error { @apply mt-2 text-sm text-danger; }
+}
+
+@layer utilities {
+  .rise { animation: rise 1s cubic-bezier(0.16, 1, 0.3, 1) both; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
