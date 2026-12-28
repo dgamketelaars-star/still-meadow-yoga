@@ -29,7 +29,7 @@ A small studio needs a site that feels as calm as a class and turns interest int
 ## Quality
 
 - **Accessible:** skip link, semantic landmarks, one `h1` per page, visible keyboard focus, AA colour contrast, 44 px touch targets, labelled form fields and support for `prefers-reduced-motion`.
-- **Tested:** key flows are checked in a real browser with Playwright on desktop and mobile widths, including keyboard use and horizontal overflow.
+- **Tested:** 12 end-to-end checks in [`e2e/`](e2e/) run the production build in a real browser with Playwright, on desktop and phone widths. They cover booking straight from the schedule, day options that follow the chosen class, form validation and the confirmation, plus the phone menu and reduced motion, along with keyboard focus, touch target size, horizontal overflow and console errors.
 - **Responsive:** designed mobile-first and checked from 390 px phones to 1440 px desktops.
 
 ## Stack
@@ -42,6 +42,15 @@ React 18 · TypeScript · Vite · Tailwind CSS · lucide icons
 npm install
 npm run dev      # http://localhost:8080/still-meadow-yoga/
 npm run build    # production build in dist/
+```
+
+To run the end-to-end tests:
+
+```bash
+npx playwright install chromium   # once
+npm run build
+npm run test:e2e                  # starts a preview server and runs the checks
+npm run test:e2e -- <url>         # or test a deployed copy, e.g. the live demo
 ```
 
 Every push to `main` builds and publishes the site to GitHub Pages through `.github/workflows/deploy.yml`.
