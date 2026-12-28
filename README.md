@@ -2,7 +2,7 @@
 
 A one-page website for a small yoga studio: classes, weekly schedule, reviews and a booking request form. It's a portfolio project; the studio, teacher and reviews are fictional.
 
-**Live demo:** https://yoga1demo.netlify.app/
+**Live demo:** https://dgamketelaars-star.github.io/still-meadow-yoga/
 
 ## What's in it
 
@@ -18,11 +18,11 @@ React 18 · TypeScript · Vite · Tailwind CSS · lucide icons
 
 ```bash
 npm install
-npm run dev      # http://localhost:8080/
+npm run dev      # http://localhost:8080/still-meadow-yoga/
 npm run build    # production build in dist/
 ```
 
-Deployed on Netlify from `main`.
+Every push to `main` builds and publishes the site to GitHub Pages through `.github/workflows/deploy.yml`.
 
 ## Note
 

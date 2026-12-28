@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react-swc";
 import path from "path";
 
 export default defineConfig({
+  base: "/still-meadow-yoga/",
   server: { port: 8080 },
   plugins: [react()],
   resolve: {
